@@ -14,6 +14,12 @@ test('フォームの見出しと FIELDS が揃っている', async () => {
   assert.deepEqual(labels, Object.values(FIELDS));
 });
 
+test('フォームの文言が、日付や数値として読まれない', async () => {
+  // 1つでも文字列でない値があると、GitHubはフォームを表示しない
+  const form = await readFile(new URL('../.github/ISSUE_TEMPLATE/case.yml', import.meta.url), 'utf8');
+  assert.doesNotMatch(form, /^ +(label|description|placeholder): *([\d.:-]+|true|false|yes|no|on|off|null|~)? *$/im);
+});
+
 test('運営者の確認なしに、他の人の登録や編集は載らない', () => {
   const base = { approved: false, senderCanWrite: false, authorCanWrite: false };
   assert.equal(decide({ ...base, action: 'opened' }), 'remove');

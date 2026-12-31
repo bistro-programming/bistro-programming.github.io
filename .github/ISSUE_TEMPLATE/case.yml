@@ -14,21 +14,25 @@ body:
     id: date
     attributes:
       label: 開催日
-      placeholder: 2026-12-31
+      description: 年・月・日を数字で書いてください。何日も続くイベントは、初日の日付にします。
+      # 引用符を外すと日付型になり、フォーム全体が表示されなくなる
+      placeholder: '例：2026-12-31'
     validations:
       required: true
   - type: input
     id: event
     attributes:
       label: イベント名
-      placeholder: DojoCon Japan 2022
+      description: サイトの見出しになります。
+      placeholder: '例：DojoCon Japan 2022'
     validations:
       required: true
   - type: input
     id: place
     attributes:
       label: 場所
-      placeholder: 富山市、オンライン（ovice）など
+      description: 市区町村や会場名を書いてください。オンラインなら「オンライン」と書きます。
+      placeholder: '例：富山市'
     validations:
       required: true
   - type: input
@@ -36,5 +40,6 @@ body:
     attributes:
       label: 登録者のニックネーム
       description: サイトに表示します。本名でなくてかまいません。
+      placeholder: '例：わか'
     validations:
       required: true
