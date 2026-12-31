@@ -1,0 +1,29 @@
+---
+interface Props {
+  title: string;
+}
+---
+
+<div class="page-header">
+  <div class="wrap">
+    <h1>{Astro.props.title}</h1>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .page-header {
+    padding: calc(var(--header-height) + clamp(28px, 5vw, 64px)) 0 calc(var(--slant) + clamp(28px, 4vw, 48px));
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--slant)));
+    background: var(--color-red);
+    color: #fff;
+  }
+
+  .wrap {
+    max-width: calc(var(--prose-width) + var(--gutter) * 2);
+  }
+
+  h1 {
+    font-size: clamp(1.375rem, 1rem + 2.4vw, 3.25rem);
+  }
+</style>

@@ -1,4 +1,4 @@
-import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'blog'>;
 
@@ -16,6 +16,13 @@ export async function getPage(id: 'home' | 'about') {
   const page = await getEntry('pages', id);
   if (!page) throw new Error(`src/content/pages/${id}.md がありません`);
   return page;
+}
+
+export async function getHomeSection(id: 'how' | 'tools' | 'arrange' | 'venue' | 'try') {
+  const section = await getEntry('home', id);
+  if (!section) throw new Error(`src/content/home/${id}.md がありません`);
+  const { Content } = await render(section);
+  return { title: section.data.title, Content };
 }
 
 // frontmatterの日付はUTCの0時として読まれるので、表示もUTCで揃える

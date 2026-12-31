@@ -26,4 +26,10 @@ const pages = defineCollection({
   schema: z.object({ title: z.string(), description: z.string() }),
 });
 
-export const collections = { blog, pages };
+/** トップページの各セクション。並び順と見た目は src/pages/index.astro で決める */
+const home = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/home' }),
+  schema: z.object({ title: z.string() }),
+});
+
+export const collections = { blog, pages, home };

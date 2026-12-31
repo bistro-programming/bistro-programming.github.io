@@ -11,11 +11,9 @@ interface Props {
   article?: { publishedTime: Date; modifiedTime?: Date; section: string };
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
-  /** ページ自身のh1がないとき、サイト名をh1にする */
-  logoAsHeading?: boolean;
 }
 
-const { title, description, article, jsonLd = [], noindex = false, logoAsHeading = false } = Astro.props;
+const { title, description, article, jsonLd = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL(SITE.ogImage, Astro.site).href;
 // 本文に「</script>」が含まれていてもタグが閉じないようにする
@@ -56,7 +54,7 @@ const toJson = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
     <Analytics />
   </head>
   <body>
-    <Header asHeading={logoAsHeading} />
+    <Header />
     <main><slot /></main>
     <Footer />
   </body>
