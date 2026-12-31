@@ -1,0 +1,69 @@
+---
+import CaseList from '@/components/CaseList.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { CASE_FORM_URL, SITE } from '@/consts';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCases } from '@/utils/cases';
+
+const cases = await getCases();
+---
+
+<BaseLayout
+  title={`実施例 | ${SITE.title}`}
+  description={`${SITE.name}の実施例の一覧です。これまでに開催されたイベントの名前、開催日、場所を紹介します。`}
+>
+  <PageHeader title="実施例" />
+  <div class="prose">
+    {
+      cases.length > 0 ? (
+        <CaseList cases={cases} />
+      ) : (
+        <p>実施例はこれから掲載していきます。</p>
+      )
+    }
+    <aside>
+      <h2>開催したイベントを教えてください</h2>
+      <p>
+        登録フォームから開催日、イベント名、場所、ニックネームを送ると、確認のうえこのページに掲載します。登録にはGitHubのアカウントが必要です。
+      </p>
+      <p><a href={CASE_FORM_URL}>実施例を登録する</a></p>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  aside {
+    margin-top: 64px;
+    padding: clamp(24px, 4vw, 40px);
+    border-radius: 14px;
+    background: var(--color-surface);
+  }
+
+  aside h2 {
+    margin: 0 0 0.6em;
+    padding: 0;
+    border: 0;
+    font-size: 1.4rem;
+  }
+
+  aside a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 56px;
+    margin-top: 20px;
+    padding: 8px 30px;
+    border-radius: 12px;
+    background: var(--color-red);
+    color: #fff;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  aside a:hover {
+    background: var(--color-ink);
+  }
+
+  aside a:focus-visible {
+    outline-color: var(--color-ink);
+  }
+</style>

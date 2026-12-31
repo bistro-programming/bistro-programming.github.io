@@ -15,8 +15,13 @@ export const SCRATCH_PROJECT = {
   url: 'https://scratch.mit.edu/projects/618534838/',
 } as const;
 
+/** 実施例の登録フォーム（.github/ISSUE_TEMPLATE/case.yml） */
+export const CASE_FORM_URL =
+  'https://github.com/bistro-programming/bistro-programming.github.io/issues/new?template=case.yml';
+
 export const NAV_ITEMS = [
   { label: '進め方', href: '/#how' },
   { label: 'ツール', href: '/#tools' },
+  { label: '実施例', href: '/cases/' },
   { label: 'ブログ', href: '/blog/' },
 ] as const;

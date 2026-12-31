@@ -1,0 +1,54 @@
+---
+import { formatCaseDate, type Case } from '@/utils/cases';
+
+interface Props {
+  cases: Case[];
+}
+---
+
+<ul class="case-list">
+  {
+    Astro.props.cases.map(({ data: { date, event, place, nickname } }) => (
+      <li>
+        <time datetime={date.toISOString().slice(0, 10)}>{formatCaseDate(date)}</time>
+        <p class="event">{event}</p>
+        <p class="meta">
+          <span>場所：{place}</span>
+          <span>登録：{nickname}</span>
+        </p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  /* 本文（.prose）のリストの見た目より優先させる */
+  ul.case-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .case-list > li {
+    margin: 0;
+    padding: 20px 0;
+    border-bottom: 3px solid var(--color-ink);
+  }
+
+  time,
+  .meta {
+    font-size: 0.9375rem;
+  }
+
+  .event {
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-weight: 800;
+    line-height: 1.5;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+  }
+</style>

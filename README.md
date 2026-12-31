@@ -31,6 +31,22 @@ categories: [news]
 ![画像の説明](../../assets/images/blog/photo.jpg)
 ```
 
+## 実施例を追加する
+
+[登録フォーム](https://github.com/bistro-programming/bistro-programming.github.io/issues/new?template=case.yml)からIssueを作ると、[実施例](https://bistro-programming.github.io/cases/)の一覧に載ります。ファイルを触る必要はありません。
+
+| 操作 | サイトの変化 |
+| --- | --- |
+| 運営者（リポジトリに書き込める人）が登録する | そのまま載る |
+| それ以外の人が登録する | 載らない。運営者が「掲載OK」ラベルを付けると載る |
+| 運営者がIssueを編集する | サイトの内容も変わる |
+| それ以外の人が掲載後に編集する | 変わらない。運営者が「掲載OK」ラベルを付け直すか、Issueを編集すると、その時点の内容が載る |
+| 「掲載OK」ラベルを外す、またはIssueを削除する | サイトから消える |
+
+Issueを閉じても、掲載はそのまま続きます。結果はIssueのコメントで知らせます。
+
+処理は `.github/workflows/case.yml` と `scripts/sync-case.mjs` にあり、`src/content/cases/` に書き出します。このフォルダを直接直しても、次にIssueが反映されたときに上書きされます。
+
 ## ページの文章を直す
 
 - トップページの紹介文と「ビストロプログラミングについて」: `src/content/pages/`

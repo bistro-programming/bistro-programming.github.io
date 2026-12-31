@@ -1,0 +1,40 @@
+name: 実施例を登録する
+description: ビストロプログラミングを開催したイベントを、公式サイトの「実施例」に掲載します
+title: 実施例の登録
+labels: [実施例]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ビストロプログラミングを開催したイベントを教えてください。運営が確認したあと、[公式サイトの実施例](https://bistro-programming.github.io/cases/)に掲載します。
+
+        送信した内容は、このGitHubのページでも誰でも見られます。個人の住所や連絡先は書かないでください。
+  # label を変えたら scripts/sync-case.mjs の FIELDS も直す
+  - type: input
+    id: date
+    attributes:
+      label: 開催日
+      placeholder: 2026-12-31
+    validations:
+      required: true
+  - type: input
+    id: event
+    attributes:
+      label: イベント名
+      placeholder: DojoCon Japan 2022
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: 場所
+      placeholder: 富山市、オンライン（ovice）など
+    validations:
+      required: true
+  - type: input
+    id: nickname
+    attributes:
+      label: 登録者のニックネーム
+      description: サイトに表示します。本名でなくてかまいません。
+    validations:
+      required: true

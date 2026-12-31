@@ -21,7 +21,7 @@ import { NAV_ITEMS, SITE } from '@/consts';
   nav {
     display: flex;
     align-items: center;
-    gap: clamp(14px, 2.4vw, 28px);
+    gap: clamp(9px, 2.4vw, 28px);
     height: var(--header-height);
   }
 
@@ -30,7 +30,7 @@ import { NAV_ITEMS, SITE } from '@/consts';
     align-items: center;
     min-height: 44px;
     color: inherit;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 700;
     white-space: nowrap;
     text-decoration: none;
@@ -45,6 +45,9 @@ import { NAV_ITEMS, SITE } from '@/consts';
     margin-right: auto;
     font-size: 0.9375rem;
     font-weight: 900;
+    line-height: 1.2;
+    /* 狭い画面では2行に折り返し、メニューをはみ出させない */
+    white-space: normal;
   }
 
   @media (min-width: 761px) {
