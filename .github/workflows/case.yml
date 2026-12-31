@@ -1,0 +1,78 @@
+name: Publish case from issue
+
+# 「実施例」のIssueをサイトに反映する。何をいつ載せるかの判断は scripts/sync-case.mjs にある
+on:
+  issues:
+    types: [opened, edited, labeled, unlabeled, deleted]
+
+permissions: {}
+
+jobs:
+  sync:
+    if: >-
+      github.event.action == 'deleted' ||
+      (github.event.action == 'labeled' && contains(fromJSON('["実施例", "掲載OK"]'), github.event.label.name)) ||
+      (github.event.action == 'unlabeled' && github.event.label.name == '掲載OK') ||
+      (contains(fromJSON('["opened", "edited"]'), github.event.action) &&
+        (contains(github.event.issue.labels.*.name, '実施例') || contains(github.event.issue.labels.*.name, '掲載OK')))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # 実施例のファイルをmainに入れる
+      issues: write # ラベルとコメントを付ける
+      actions: write # 公開のワークフローを動かす
+    concurrency:
+      group: case-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    env:
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - id: sync
+        run: node scripts/sync-case.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Check that the site still builds
+        if: steps.sync.outputs.changed == 'true'
+        run: npm run build
+
+      - name: Commit and deploy
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all src/content/cases
+          git commit -m "実施例を更新 (#$ISSUE)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && pushed=1 && break
+            sleep 5
+          done
+          test "$pushed" = 1
+          # GITHUB_TOKENでのpushでは公開のワークフローが動かないため、ここから動かす
+          gh workflow run deploy.yml --ref main
+
+      - name: Comment
+        if: steps.sync.outputs.message != '' && github.event.action != 'deleted'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ steps.sync.outputs.message }}
+        run: gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body "$MESSAGE"
+
+      - name: Comment on failure
+        if: failure() && github.event.action != 'deleted'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: |
+            サイトへの反映に失敗しました。掲載中の内容は変わっていません。
+            原因は[実行の記録](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})で確認できます。
+        run: gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "$MESSAGE"

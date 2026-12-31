@@ -3,7 +3,7 @@ import { getPosts, postPath } from '@/utils/posts';
 
 // @astrojs/sitemap は sitemap-index.xml を出力するため、旧サイトと同じ /sitemap.xml を保つよう自前で生成する。
 // src/pages/ に固定ページを追加したら、ここにも追加する。
-const STATIC_PATHS = ['/', '/about/', '/blog/'];
+const STATIC_PATHS = ['/', '/about/', '/cases/', '/blog/'];
 
 export const GET: APIRoute = async ({ site }) => {
   const entries = [

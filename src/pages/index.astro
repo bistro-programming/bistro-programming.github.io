@@ -3,9 +3,11 @@ import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import dojocon2021 from '@/assets/images/dojocon-japan-2021.png';
 import dojocon2022 from '@/assets/images/blog/dojocon-japan-2022.jpg';
+import CaseList from '@/components/CaseList.astro';
 import FryingPan from '@/components/FryingPan.astro';
 import { SCRATCH_PROJECT, SITE } from '@/consts';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCases } from '@/utils/cases';
 import { getHomeSection, getPage, getPosts, postPath } from '@/utils/posts';
 
 const page = await getPage('home');
@@ -15,6 +17,7 @@ const tools = await getHomeSection('tools');
 const arrange = await getHomeSection('arrange');
 const venue = await getHomeSection('venue');
 const tryIt = await getHomeSection('try');
+const cases = (await getCases()).slice(0, 3);
 const posts = (await getPosts()).slice(0, 5);
 const url = Astro.site!.href;
 const organization = { '@type': 'Organization', name: SITE.name, alternateName: SITE.title, url };
@@ -109,6 +112,18 @@ const organization = { '@type': 'Organization', name: SITE.name, alternateName: 
       </div>
     </div>
   </section>
+
+  {
+    cases.length > 0 && (
+      <section class="cases">
+        <div class="wrap">
+          <h2>実施例</h2>
+          <CaseList cases={cases} />
+          <a class="button" href="/cases/">実施例をすべて見る</a>
+        </div>
+      </section>
+    )
+  }
 
   <section class="posts">
     <div class="wrap">
@@ -343,7 +358,18 @@ const organization = { '@type': 'Organization', name: SITE.name, alternateName: 
     gap: 56px;
   }
 
+  /* 実施例 */
+  .cases {
+    padding-top: 0;
+  }
+
+  .cases .button:hover {
+    background: var(--color-ink);
+    color: #fff;
+  }
+
   .ideas h2,
+  .cases h2,
   .posts h2 {
     font-size: clamp(2rem, 3.6vw, 3rem);
   }

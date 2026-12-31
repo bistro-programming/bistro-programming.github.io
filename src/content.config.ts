@@ -32,4 +32,15 @@ const home = defineCollection({
   schema: z.object({ title: z.string() }),
 });
 
-export const collections = { blog, pages, home };
+/** 実施例。Issueから scripts/sync-case.mjs が書き出す。ファイル名はIssue番号 */
+const cases = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/cases' }),
+  schema: z.object({
+    date: z.coerce.date(),
+    event: z.string(),
+    place: z.string(),
+    nickname: z.string(),
+  }),
+});
+
+export const collections = { blog, pages, home, cases };

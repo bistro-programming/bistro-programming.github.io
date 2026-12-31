@@ -15,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6 # npm run build（型チェックとビルド）を実行する
+      - run: npm test
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
