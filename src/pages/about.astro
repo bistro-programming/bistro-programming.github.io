@@ -1,0 +1,16 @@
+---
+import { render } from 'astro:content';
+import { SITE } from '@/consts';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPage } from '@/utils/posts';
+
+const page = await getPage('about');
+const { Content } = await render(page);
+---
+
+<BaseLayout title={`${page.data.title} | ${SITE.title}`} description={page.data.description}>
+  <article class="container">
+    <h1>{page.data.title}</h1>
+    <Content />
+  </article>
+</BaseLayout>

@@ -1,0 +1,65 @@
+---
+import { SITE } from '@/consts';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatMonthDay, getPosts, postPath } from '@/utils/posts';
+
+const postsByYear = Map.groupBy(await getPosts(), (post) => post.data.pubDate.getUTCFullYear());
+---
+
+<BaseLayout
+  title={`blog | ${SITE.title}`}
+  description={`${SITE.name}の開催報告やお知らせの一覧です。`}
+  logoAsHeading
+>
+  <div class="container">
+    {
+      [...postsByYear].map(([year, posts]) => (
+        <section>
+          <h2>{year}</h2>
+          {posts.map((post) => (
+            <article class="post-item">
+              <a href={postPath(post)}>{post.data.title}</a>
+              <time class="post-meta" datetime={post.data.pubDate.toISOString()}>
+                {formatMonthDay(post.data.pubDate)}
+              </time>
+            </article>
+          ))}
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  section + section {
+    margin-top: 1em;
+  }
+
+  h2 {
+    margin-bottom: 0.5em;
+  }
+
+  .post-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1em;
+    margin-bottom: 0.2em;
+  }
+
+  .post-meta {
+    flex-shrink: 0;
+    padding: 0 0.2em;
+  }
+
+  @media (max-width: 600px) {
+    .post-item {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 0;
+      padding: 0 0.5em;
+      border: 1px solid #e6e6e6;
+      background: var(--color-surface);
+    }
+  }
+</style>

@@ -1,0 +1,201 @@
+/* 旧サイト（Jekyll + Thinkspaceテーマ）の見た目を引き継いだ、全ページ共通のスタイル */
+
+:root {
+  --color-text: #222;
+  --color-background: #eee;
+  --color-link: #4072b3;
+  --color-link-underline: #0086b3;
+  --color-heading: gray;
+  --color-surface: #f2f2f2;
+  --color-border: #ccc;
+  --color-muted: #999;
+  --font-body: 'Noto Sans JP', monospace;
+  --font-code: 'SFMono-Regular', Menlo, Consolas, 'Inconsolata', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.8em;
+}
+
+.container {
+  max-width: 800px;
+  margin-inline: auto;
+  padding: 1.5em;
+}
+
+a {
+  padding-bottom: 0.05em;
+  border-bottom: 2px solid transparent;
+  color: var(--color-link);
+  text-decoration: none;
+  transition: border 300ms linear;
+}
+
+a:hover,
+a:focus,
+a:active {
+  border-bottom-color: var(--color-link-underline);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0.75em 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.875rem;
+}
+
+h2,
+h3,
+h4 {
+  margin-top: 30px;
+  padding: 10px;
+}
+
+h2 {
+  margin: 60px 0 15px;
+  border-radius: 8px;
+  background: var(--color-heading);
+  color: var(--color-background);
+  font-size: 1.4em;
+}
+
+h2:first-child {
+  margin-top: 0;
+}
+
+h3 {
+  border-bottom: 3px solid var(--color-heading);
+  font-size: 1.2em;
+}
+
+h4 {
+  border-bottom: 1px solid var(--color-heading);
+  font-size: 1em;
+}
+
+p {
+  margin: 0 0 0.75em;
+}
+
+ul,
+ol,
+dl {
+  margin: 0 0 1rem 1.2em;
+  padding: 0;
+  list-style: square;
+}
+
+dt {
+  margin-top: 0.75em;
+  font-weight: bold;
+}
+
+dd {
+  margin: 0;
+}
+
+hr {
+  width: 100%;
+  margin: 0.75em 0;
+  border: 0;
+  border-bottom: 2px solid #dedede;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: baseline;
+}
+
+iframe {
+  max-width: 100%;
+  border: 0;
+}
+
+blockquote {
+  margin: 1.5em 0;
+  padding: 1.5em 0 1.5em 1.5em;
+  border-left: 0.75em solid var(--color-border);
+  background-color: var(--color-surface);
+  color: #333;
+  line-height: 1.8;
+}
+
+blockquote p {
+  margin: 0;
+}
+
+table {
+  width: 100%;
+  margin: 0.75em 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th {
+  padding: 0.75em 0;
+  border-bottom: 1px solid var(--color-muted);
+  font-weight: 600;
+  text-align: left;
+}
+
+td {
+  padding: 0 15px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+code {
+  padding: 0 5px;
+  background-color: #ededed;
+  font-family: var(--font-code);
+  font-size: 1em;
+}
+
+pre {
+  max-height: 60em;
+  margin: 1.5em 0;
+  padding: 5px 10px;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 0 2px rgb(0 0 0 / 10%);
+  font-size: 1em;
+}
+
+/* Shikiがstyle属性で付ける背景色を上書きする */
+pre.astro-code {
+  background-color: var(--color-surface) !important;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  line-height: 1.75em;
+}
+
+.post-meta {
+  display: inline-block;
+  margin-bottom: 1px;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}

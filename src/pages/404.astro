@@ -1,0 +1,15 @@
+---
+import { SITE } from '@/consts';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title={`404 Not found | ${SITE.title}`}
+  description="アクセスされたURLは存在しませんでした。"
+  noindex
+>
+  <article class="container">
+    <h1>404 Not found</h1>
+    <p>アクセスされたURLは存在しませんでした。<br /><a href="/">トップページ</a>からアクセスしてみてください。</p>
+  </article>
+</BaseLayout>
