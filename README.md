@@ -38,6 +38,11 @@ categories: [news]
 
 色や余白などの共通の値は `src/styles/global.css` の先頭にまとめてあります。
 
+## OGP画像とfaviconを直す
+
+- OGP画像: 元データは `design/og.svg` です。直したら、ヒラギノかNoto Sans JPが入った環境のChromeで1200×630のPNGに書き出し、`public/assets/images/OGP/default.png` を置き換えます。文言を変えたら `src/consts.ts` の `ogImageAlt` も直します。
+- favicon: 元データは `public/favicon.svg` です。直したら、`public/favicon.ico`（32px）と `public/apple-touch-icon.png`（180px、角丸なし）も書き出し直します。
+
 ## 公開
 
 `main` ブランチに反映すると、GitHub Actions が自動でビルドして GitHub Pages に公開します。リポジトリの Settings → Pages の Source は「GitHub Actions」にしておきます。
