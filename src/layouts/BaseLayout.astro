@@ -52,12 +52,6 @@ const toJson = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/feed.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap"
-    />
     {jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={toJson(data)} />)}
     <Analytics />
   </head>
