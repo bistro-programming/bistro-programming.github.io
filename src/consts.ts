@@ -6,7 +6,7 @@ export const SITE = {
   locale: 'ja_JP',
   ogImage: '/assets/images/OGP/default.png',
   /** 画像の文言を変えたら、ここも直す */
-  ogImageAlt: 'ビストロプログラミング　10分でひと皿。炎の上がるフライパンから、プログラムのブロックとトマトが宙に舞うイラスト',
+  ogImageAlt: 'ビストロプログラミング　10分でひと皿。炎の上がるフライパンから、プログラムのブロックとエビや野菜が宙に舞うイラスト',
   gaId: 'G-3LDNDNY4LE',
 } as const;
 
