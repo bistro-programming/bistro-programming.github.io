@@ -1,0 +1,51 @@
+---
+import { NAV_ITEMS, SITE } from '@/consts';
+
+interface Props {
+  asHeading: boolean;
+}
+
+const Logo = Astro.props.asHeading ? 'h1' : 'p';
+---
+
+<header class="site-header">
+  <div class="container">
+    <Logo class="logo"><a href="/">{SITE.title}</a></Logo>
+    <nav>
+      <ul class="navbar">
+        {NAV_ITEMS.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid #d9d9d9;
+    margin-bottom: 0.75em;
+    min-height: 80px;
+  }
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .logo {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    line-height: 28px;
+  }
+
+  .navbar {
+    margin: 0;
+    list-style: none;
+  }
+
+  .navbar li {
+    display: inline-block;
+    padding: 0 0.6em;
+  }
+</style>

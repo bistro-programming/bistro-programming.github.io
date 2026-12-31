@@ -1,0 +1,83 @@
+---
+import { render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import { SITE } from '@/consts';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatDate, getPosts, postPath, type Post } from '@/utils/posts';
+
+export const getStaticPaths = (async () =>
+  (await getPosts()).map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, author, categories } = post.data;
+const { Content } = await render(post);
+const absolute = (path: string) => new URL(path, Astro.site).href;
+---
+
+<BaseLayout
+  title={`${title} | ${SITE.title}`}
+  description={description}
+  article={{ publishedTime: pubDate, modifiedTime: updatedDate, section: categories.join(', ') }}
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: title,
+      description,
+      url: absolute(postPath(post)),
+      image: absolute(SITE.ogImage),
+      datePublished: pubDate.toISOString(),
+      dateModified: (updatedDate ?? pubDate).toISOString(),
+      author: { '@type': 'Person', name: author, url: `https://github.com/${author}` },
+      publisher: { '@type': 'Organization', name: SITE.name, url: absolute('/') },
+      inLanguage: 'ja',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE.name, item: absolute('/') },
+        { '@type': 'ListItem', position: 2, name: 'blog', item: absolute('/blog/') },
+        { '@type': 'ListItem', position: 3, name: title },
+      ],
+    },
+  ]}
+>
+  <article class="container">
+    <header>
+      <h1>{title}</h1>
+      <div class="byline">
+        <img src={`https://avatars.githubusercontent.com/${author}?s=60`} alt="" width="30" height="30" />
+        <p class="post-meta">
+          <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+          {updatedDate && <>{' '}(Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>)</>}{' '}&middot; {author}
+        </p>
+      </div>
+    </header>
+    <Content />
+  </article>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin: 0 0 0.2em;
+    color: #333;
+  }
+
+  .byline {
+    display: flex;
+    margin-bottom: 2em;
+  }
+
+  .byline img {
+    margin-right: 1em;
+    border-radius: 50%;
+  }
+</style>

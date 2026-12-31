@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import { SITE } from '@/consts';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPage } from '@/utils/posts';
+
+const page = await getPage('home');
+const { Content } = await render(page);
+const url = Astro.site!.href;
+const organization = { '@type': 'Organization', name: SITE.name, alternateName: SITE.title, url };
+---
+
+<BaseLayout
+  title={`${SITE.title} | ${SITE.name}`}
+  description={page.data.description}
+  jsonLd={[
+    { '@context': 'https://schema.org', ...organization },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE.name,
+      alternateName: SITE.title,
+      url,
+      inLanguage: 'ja',
+      publisher: organization,
+    },
+  ]}
+  logoAsHeading
+>
+  <article class="container"><Content /></article>
+</BaseLayout>
