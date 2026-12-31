@@ -5,6 +5,8 @@ export const SITE = {
     'ビストロプログラミングは、2名の参加者がその場で与えられたテーマに沿って短い時間でプログラムを作る即興プログラミングです。',
   locale: 'ja_JP',
   ogImage: '/assets/images/OGP/default.png',
+  /** 画像の文言を変えたら、ここも直す */
+  ogImageAlt: 'ビストロプログラミング　10分でひと皿。炎の上がるフライパンから、プログラムのブロックとトマトが宙に舞うイラスト',
   gaId: 'G-3LDNDNY4LE',
 } as const;
 
