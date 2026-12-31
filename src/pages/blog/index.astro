@@ -1,4 +1,5 @@
 ---
+import PageHeader from '@/components/PageHeader.astro';
 import { SITE } from '@/consts';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { formatMonthDay, getPosts, postPath } from '@/utils/posts';
@@ -7,21 +8,19 @@ const postsByYear = Map.groupBy(await getPosts(), (post) => post.data.pubDate.ge
 ---
 
 <BaseLayout
-  title={`blog | ${SITE.title}`}
+  title={`ブログ | ${SITE.title}`}
   description={`${SITE.name}の開催報告やお知らせの一覧です。`}
-  logoAsHeading
 >
-  <div class="container">
+  <PageHeader title="ブログ" />
+  <div class="prose">
     {
       [...postsByYear].map(([year, posts]) => (
         <section>
           <h2>{year}</h2>
           {posts.map((post) => (
-            <article class="post-item">
+            <article>
               <a href={postPath(post)}>{post.data.title}</a>
-              <time class="post-meta" datetime={post.data.pubDate.toISOString()}>
-                {formatMonthDay(post.data.pubDate)}
-              </time>
+              <time datetime={post.data.pubDate.toISOString()}>{formatMonthDay(post.data.pubDate)}</time>
             </article>
           ))}
         </section>
@@ -31,35 +30,33 @@ const postsByYear = Map.groupBy(await getPosts(), (post) => post.data.pubDate.ge
 </BaseLayout>
 
 <style>
-  section + section {
-    margin-top: 1em;
-  }
-
   h2 {
-    margin-bottom: 0.5em;
+    margin: 0;
   }
 
-  .post-item {
+  article {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 1em;
-    margin-bottom: 0.2em;
+    gap: 4px 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--color-ink);
   }
 
-  .post-meta {
-    flex-shrink: 0;
-    padding: 0 0.2em;
+  a {
+    color: inherit;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.5;
+    text-decoration: none;
   }
 
-  @media (max-width: 600px) {
-    .post-item {
-      flex-direction: column-reverse;
-      align-items: flex-start;
-      gap: 0;
-      padding: 0 0.5em;
-      border: 1px solid #e6e6e6;
-      background: var(--color-surface);
-    }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  time {
+    font-size: 0.9375rem;
   }
 </style>

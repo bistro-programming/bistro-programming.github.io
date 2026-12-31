@@ -1,11 +1,21 @@
 ---
 import { render } from 'astro:content';
-import { SITE } from '@/consts';
+import { Image } from 'astro:assets';
+import dojocon2021 from '@/assets/images/dojocon-japan-2021.png';
+import dojocon2022 from '@/assets/images/blog/dojocon-japan-2022.jpg';
+import FryingPan from '@/components/FryingPan.astro';
+import { SCRATCH_PROJECT, SITE } from '@/consts';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getPage } from '@/utils/posts';
+import { getHomeSection, getPage, getPosts, postPath } from '@/utils/posts';
 
 const page = await getPage('home');
-const { Content } = await render(page);
+const { Content: Intro } = await render(page);
+const how = await getHomeSection('how');
+const tools = await getHomeSection('tools');
+const arrange = await getHomeSection('arrange');
+const venue = await getHomeSection('venue');
+const tryIt = await getHomeSection('try');
+const posts = (await getPosts()).slice(0, 5);
 const url = Astro.site!.href;
 const organization = { '@type': 'Organization', name: SITE.name, alternateName: SITE.title, url };
 ---
@@ -25,7 +35,462 @@ const organization = { '@type': 'Organization', name: SITE.name, alternateName: 
       publisher: organization,
     },
   ]}
-  logoAsHeading
 >
-  <article class="container"><Content /></article>
+  <section class="hero">
+    <div class="wrap">
+      <div class="lede">
+        <h1><span>{SITE.name}</span>{' '}10分で<br />ひと皿</h1>
+        <Intro />
+      </div>
+      <div class="pan"><FryingPan /></div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2>{how.title}</h2>
+      <how.Content />
+    </div>
+  </section>
+
+  <section class="photos" aria-label="開催の様子">
+    <div class="wrap">
+      <figure>
+        <Image
+          src={dojocon2021}
+          width={1400}
+          sizes="(min-width: 761px) 620px, 100vw"
+          alt="DojoCon Japan 2021のoViceの会場画面。参加者2名がScratchで作品を作っている画面が左右に並んでいる"
+        />
+        <figcaption>
+          2021年12月18日に開催されたDojoCon Japan 2021の時の様子です。この時のお題は「紅白」でしたが奇しくも二人とも「紅白のお餅」をイメージした作品となりました。
+        </figcaption>
+      </figure>
+      <figure>
+        <Image
+          src={dojocon2022}
+          width={1000}
+          sizes="(min-width: 761px) 500px, 100vw"
+          alt="参加者2名がそれぞれのノートPCでScratchの作品を作り、2つの画面がスクリーンに並べて投影されている様子"
+        />
+        <figcaption>
+          2022年11月27日のDojoCon Japan 2022（富山市）では、初めてオフラインで開催しました。<a href="/blog/DojoConJP2022/">当日の様子を読む</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="tools" id="tools">
+    <div class="wrap">
+      <div>
+        <h2>{tools.title}</h2>
+        <tools.Content />
+        <a class="button" href={SCRATCH_PROJECT.url}>Scratchでツールを開く</a>
+      </div>
+      <iframe
+        src={`${SCRATCH_PROJECT.url}embed`}
+        title={`${SCRATCH_PROJECT.title}（Scratch）`}
+        width="485"
+        height="402"
+        loading="lazy"
+        allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <section class="ideas">
+    <div class="wrap">
+      <div>
+        <h2>{arrange.title}</h2>
+        <arrange.Content />
+      </div>
+      <div>
+        <h2>{venue.title}</h2>
+        <venue.Content />
+      </div>
+    </div>
+  </section>
+
+  <section class="posts">
+    <div class="wrap">
+      <h2>ブログ</h2>
+      <ul>
+        {posts.map((post) => <li><a href={postPath(post)}>{post.data.title}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="try">
+    <div class="wrap">
+      <h2>{tryIt.title}</h2>
+      <p class="tag">#bistrop</p>
+      <tryIt.Content />
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  section {
+    --pad: clamp(56px, 7vw, 100px);
+    padding-block: var(--pad);
+    scroll-margin-top: 0;
+  }
+
+  h2 {
+    margin-bottom: 0.7em;
+    font-size: clamp(2.125rem, 4.6vw, 3.5rem);
+    letter-spacing: -0.03em;
+  }
+
+  section :global(ul),
+  section :global(ol) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* 冒頭：炎のフライパン */
+  .hero {
+    overflow-x: clip;
+    padding: var(--header-height) 0 calc(var(--slant) + 20px);
+    background: var(--color-red);
+    color: #fff;
+  }
+
+  .lede {
+    padding-top: 26px;
+  }
+
+  h1 {
+    margin-bottom: 0.32em;
+    font-size: 23vw;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    transform: rotate(-6deg);
+    transform-origin: 0 50%;
+  }
+
+  h1 span {
+    display: block;
+    margin-bottom: 0.7em;
+    font-size: 1.125rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .lede :global(p) {
+    font-weight: 600;
+  }
+
+  .lede :global(p + p) {
+    margin-top: 0.8em;
+  }
+
+  .pan {
+    width: 112%;
+    margin: 10px -6% 0;
+  }
+
+  /* 進め方：プログラムのブロックを積んだ形 */
+  .how {
+    position: relative;
+    z-index: 2;
+    margin-top: calc(var(--slant) * -1);
+    padding-block: calc(var(--slant) + var(--pad) * 0.7) calc(var(--slant) + var(--pad));
+    clip-path: polygon(0 0, 100% var(--slant), 100% 100%, 0 calc(100% - var(--slant)));
+    background: var(--color-yellow);
+  }
+
+  .how :global(ol) {
+    display: grid;
+    gap: 12px;
+    counter-reset: step;
+  }
+
+  .how :global(li) {
+    position: relative;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 4px 10px;
+    align-items: center;
+    padding: 20px;
+    border-radius: 14px;
+    background: var(--color-ink);
+    color: #fff;
+    counter-increment: step;
+  }
+
+  .how :global(li:nth-child(4n + 2)) {
+    background: var(--color-red-deep);
+  }
+
+  .how :global(li:nth-child(4n + 3)) {
+    background: var(--color-blue);
+  }
+
+  .how :global(li::before) {
+    content: counter(step);
+    font-size: 2.75rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  /* ブロックの下のつめ */
+  .how :global(li:not(:last-child)::after) {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    bottom: -11px;
+    left: 44px;
+    width: 54px;
+    height: 12px;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+  }
+
+  .how :global(h3) {
+    font-size: clamp(1.375rem, 2.2vw, 1.7rem);
+  }
+
+  .how :global(li p) {
+    grid-column: 1 / -1;
+    font-size: 1rem;
+  }
+
+  .photos .wrap {
+    display: grid;
+    gap: 44px;
+    align-items: start;
+  }
+
+  figure {
+    margin: 0;
+    transform: rotate(-2deg);
+  }
+
+  figure + figure {
+    transform: rotate(2deg);
+  }
+
+  figure :global(img) {
+    border-radius: 10px;
+  }
+
+  figcaption {
+    margin-top: 16px;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  /* ツール */
+  .tools {
+    padding-block: calc(var(--slant) + var(--pad));
+    clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  .tools .wrap {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .tools :global(ul) {
+    display: grid;
+    gap: 22px;
+    margin-block: 28px;
+  }
+
+  .tools :global(h3) {
+    color: var(--color-yellow);
+    font-size: 1.6rem;
+  }
+
+  .tools iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 485 / 402;
+    border-radius: 10px;
+    background: #3a2b27;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 56px;
+    margin-top: 28px;
+    padding: 8px 30px;
+    border-radius: 12px;
+    background: var(--color-yellow);
+    color: var(--color-ink);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .button:hover {
+    background: #fff;
+  }
+
+  .button:focus-visible {
+    outline-color: #fff;
+  }
+
+  /* アレンジと開き方 */
+  .ideas .wrap {
+    display: grid;
+    gap: 56px;
+  }
+
+  .ideas h2,
+  .posts h2 {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+  }
+
+  .ideas :global(h3) {
+    font-size: 1.4rem;
+  }
+
+  .ideas :global(ul) {
+    margin-block: 12px 28px;
+  }
+
+  .ideas :global(li) {
+    padding: 20px 0;
+    border-bottom: 3px solid var(--color-ink);
+  }
+
+  .ideas :global(p + h3) {
+    margin-top: 1.4em;
+  }
+
+  .posts {
+    background: var(--color-yellow);
+  }
+
+  .posts li {
+    border-bottom: 3px solid var(--color-ink);
+  }
+
+  .posts a {
+    display: block;
+    padding: 20px 0;
+    color: inherit;
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-weight: 800;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  .posts a:hover {
+    text-decoration: underline;
+  }
+
+  /* 締めくくり。下のフッターと同じ赤でつなげる */
+  .try {
+    background: var(--color-red);
+    color: #fff;
+  }
+
+  .try h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 8vw, 3.5rem);
+  }
+
+  .tag {
+    margin: 0.12em 0 0.2em;
+    font-size: clamp(4rem, 21vw, 12rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    transform: rotate(-4deg);
+    transform-origin: 0 50%;
+  }
+
+  .try :global(p:last-child) {
+    max-width: 44em;
+  }
+
+  @media (min-width: 761px) {
+    .hero {
+      padding-bottom: 0;
+    }
+
+    .hero .wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: clamp(560px, 57vw, 824px);
+    }
+
+    .lede {
+      position: relative;
+      z-index: 1;
+      width: 41%;
+      padding: 20px 0 calc(var(--slant) + 28px);
+    }
+
+    h1 {
+      font-size: clamp(6.5rem, 12vw, 10.75rem);
+    }
+
+    h1 span {
+      margin-bottom: 0.7em;
+      font-size: clamp(1.125rem, 1.8vw, 1.625rem);
+    }
+
+    .pan {
+      position: absolute;
+      right: max(-110px, (760px - 100vw) * 0.16);
+      bottom: 24px;
+      width: min(62vw, 880px);
+      margin: 0;
+    }
+
+    .how :global(li) {
+      --shift: clamp(0px, (100vw - 760px) * 0.2, 90px);
+      grid-template-columns: 76px minmax(0, 0.62fr) minmax(0, 1fr);
+      gap: 20px;
+      width: calc(100% - var(--shift) * 3);
+      padding: 26px 36px;
+    }
+
+    .how :global(li:nth-child(2)) {
+      margin-left: var(--shift);
+    }
+
+    .how :global(li:nth-child(3)) {
+      margin-left: calc(var(--shift) * 2);
+    }
+
+    .how :global(li:nth-child(n + 4)) {
+      margin-left: calc(var(--shift) * 3);
+    }
+
+    .how :global(li::before) {
+      font-size: 4rem;
+    }
+
+    .how :global(li p) {
+      grid-column: auto;
+    }
+
+    .photos .wrap {
+      grid-template-columns: 1.25fr 1fr;
+      gap: 56px;
+    }
+
+    .ideas .wrap {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 72px;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .tools .wrap {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 64px;
+    }
+  }
+</style>

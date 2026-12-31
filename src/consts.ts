@@ -8,4 +8,13 @@ export const SITE = {
   gaId: 'G-3LDNDNY4LE',
 } as const;
 
-export const NAV_ITEMS = [{ label: 'blog', href: '/blog/' }] as const;
+export const SCRATCH_PROJECT = {
+  title: 'ビストロプログラミングのお題＆応援（オンライン） remix',
+  url: 'https://scratch.mit.edu/projects/618534838/',
+} as const;
+
+export const NAV_ITEMS = [
+  { label: '進め方', href: '/#how' },
+  { label: 'ツール', href: '/#tools' },
+  { label: 'ブログ', href: '/blog/' },
+] as const;

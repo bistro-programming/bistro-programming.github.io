@@ -31,7 +31,12 @@ categories: [news]
 ![画像の説明](../../assets/images/blog/photo.jpg)
 ```
 
-トップページと「ビストロプログラミングについて」の本文は `src/content/pages/` にあります。
+## ページの文章を直す
+
+- トップページの紹介文と「ビストロプログラミングについて」: `src/content/pages/`
+- トップページの各セクション: `src/content/home/`（`how.md` 進め方、`tools.md` ツール、`arrange.md` アレンジ、`venue.md` 開き方と由来、`try.md` 締めくくり）
+
+色や余白などの共通の値は `src/styles/global.css` の先頭にまとめてあります。
 
 ## 公開
 
@@ -39,4 +44,4 @@ categories: [news]
 
 ## ライセンス
 
-[MIT](LICENSE)。デザインは [Thinkspace](https://github.com/heiswayi/thinkspace) テーマをもとにしています。
+[MIT](LICENSE)。旧デザインは [Thinkspace](https://github.com/heiswayi/thinkspace) テーマをもとにしています。

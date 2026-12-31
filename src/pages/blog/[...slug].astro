@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
+import PageHeader from '@/components/PageHeader.astro';
 import { SITE } from '@/consts';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { formatDate, getPosts, postPath, type Post } from '@/utils/posts';
@@ -44,40 +45,36 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: SITE.name, item: absolute('/') },
-        { '@type': 'ListItem', position: 2, name: 'blog', item: absolute('/blog/') },
+        { '@type': 'ListItem', position: 2, name: 'ブログ', item: absolute('/blog/') },
         { '@type': 'ListItem', position: 3, name: title },
       ],
     },
   ]}
 >
-  <article class="container">
-    <header>
-      <h1>{title}</h1>
+  <article>
+    <PageHeader title={title}>
       <div class="byline">
-        <img src={`https://avatars.githubusercontent.com/${author}?s=60`} alt="" width="30" height="30" />
-        <p class="post-meta">
+        <img src={`https://avatars.githubusercontent.com/${author}?s=80`} alt="" width="40" height="40" />
+        <p>
           <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
           {updatedDate && <>{' '}(Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>)</>}{' '}&middot; {author}
         </p>
       </div>
-    </header>
-    <Content />
+    </PageHeader>
+    <div class="prose"><Content /></div>
   </article>
 </BaseLayout>
 
 <style>
-  h1 {
-    margin: 0 0 0.2em;
-    color: #333;
-  }
-
   .byline {
     display: flex;
-    margin-bottom: 2em;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    font-size: 0.9375rem;
   }
 
   .byline img {
-    margin-right: 1em;
     border-radius: 50%;
   }
 </style>
